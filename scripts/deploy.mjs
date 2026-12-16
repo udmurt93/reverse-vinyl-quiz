@@ -1,6 +1,6 @@
 /**
  * Публикация production-сборки на GitHub Pages через ветку gh-pages.
- * Не требует дополнительных npm-зависимостей: только Node.js, npm и git.
+ * Не требует дополнительных npm-зависимостей: только Node.js, git и Vite из devDependencies.
  *
  * Использование: npm run deploy
  */
@@ -9,35 +9,19 @@ import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { build } from 'vite'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const isWindows = process.platform === 'win32'
 const PAGES_BRANCH = 'gh-pages'
 
-function run(command, args, options = {}) {
-  const result = spawnSync(command, args, {
-    stdio: 'inherit',
-    shell: isWindows,
-    ...options,
-  })
+function git(args, options = {}) {
+  const result = spawnSync('git', args, { encoding: 'utf8', ...options })
   if (result.error) throw result.error
   if (result.status !== 0) {
-    throw new Error(`Команда завершилась с кодом ${result.status}: ${command} ${args.join(' ')}`)
+    const details = [result.stderr, result.stdout].filter(Boolean).join('\n').trim()
+    throw new Error(details || `git ${args.join(' ')} завершился с кодом ${result.status}`)
   }
-  return result
-}
-
-function capture(command, args, options = {}) {
-  const result = spawnSync(command, args, {
-    encoding: 'utf8',
-    shell: isWindows,
-    ...options,
-  })
-  if (result.error) throw result.error
-  if (result.status !== 0) {
-    throw new Error(result.stderr?.trim() || `Команда завершилась с кодом ${result.status}: ${command}`)
-  }
-  return result.stdout.trim()
+  return (result.stdout || '').trim()
 }
 
 function hasGhAuth() {
@@ -46,10 +30,10 @@ function hasGhAuth() {
 }
 
 console.log('1/3 Сборка проекта…')
-run('npm', ['run', 'build'], { cwd: root, shell: isWindows })
+await build({ root })
 
 const distDir = join(root, 'dist')
-const remote = capture('git', ['remote', 'get-url', 'origin'], { cwd: root, shell: false })
+const remote = git(['remote', 'get-url', 'origin'], { cwd: root })
 const stage = mkdtempSync(join(tmpdir(), 'reverse-vinyl-quiz-pages-'))
 
 try {
@@ -58,10 +42,9 @@ try {
   // Отключает Jekyll на GitHub Pages, чтобы статика отдавалась как есть.
   writeFileSync(join(stage, '.nojekyll'), '')
 
-  run('git', ['init', '-b', PAGES_BRANCH], { cwd: stage, shell: false })
-  run('git', ['add', '-A'], { cwd: stage, shell: false })
-  run(
-    'git',
+  git(['init', '-b', PAGES_BRANCH], { cwd: stage })
+  git(['add', '-A'], { cwd: stage })
+  git(
     [
       '-c',
       'user.name=Reverse Vinyl Quiz Deploy',
@@ -71,29 +54,19 @@ try {
       '-m',
       `Deploy ${new Date().toISOString()}`,
     ],
-    { cwd: stage, shell: false },
+    { cwd: stage },
   )
 
   console.log(`3/3 Публикация в ${remote}…`)
   const pushArgs = ['push', '--force', remote, `HEAD:${PAGES_BRANCH}`]
-  const hasGh = hasGhAuth()
-  const push = spawnSync(
-    'git',
-    hasGh
-      ? [
-          '-c',
-          'credential.helper=',
-          '-c',
-          'credential.helper=!gh auth git-credential',
-          ...pushArgs,
-        ]
-      : pushArgs,
-    {
-      cwd: stage,
-      stdio: 'inherit',
-      env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
-    },
-  )
+  const credentialArgs = hasGhAuth()
+    ? ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential']
+    : []
+  const push = spawnSync('git', [...credentialArgs, ...pushArgs], {
+    cwd: stage,
+    stdio: 'inherit',
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+  })
   if (push.error) throw push.error
   if (push.status !== 0) {
     throw new Error(
