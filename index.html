@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F2ECE1" />
+    <meta
+      name="description"
+      content="«Обратная сторона» — музыкальная викторина: угадайте двенадцать треков, звучащих задом наперёд, и получите сертификат студии."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Обратная сторона — музыкальная викторина наоборот</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#rounds">К раундам</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#hero" aria-label="Обратная сторона — в начало">
+          <span class="brand__name">Обратная сторона</span>
+          <span class="brand__sub" aria-hidden="true">REVERSE VINYL QUIZ · EST. 33⅓</span>
+        </a>
+        <div class="site-header__actions">
+          <p class="header-score">
+            <span class="header-score__label">СЧЁТ</span>
+            <span class="header-score__value" data-score-value>0</span>
+            <span class="header-score__total">/ 12</span>
+          </p>
+          <button
+            class="sound-toggle"
+            type="button"
+            data-sound-toggle
+            data-sound-state="locked"
+            aria-pressed="false"
+          >
+            <span class="sound-toggle__lamp" aria-hidden="true"></span>
+            <span class="sound-toggle__text">
+              <span class="sound-toggle__label" data-sound-label>ЗВУК ВЫКЛ</span>
+              <span class="sound-toggle__hint" data-sound-hint>НАЖМИТЕ</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-progress" data-mobile-progress aria-hidden="true"></div>
+    <nav class="progress-rail" data-progress-rail aria-label="Прогресс по раундам"></nav>
+
+    <main id="app">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="kicker hero__kicker">СЕАНС № 001 · СТУДИЯ 33⅓ · МОНО</p>
+            <h1 id="hero-title" class="hero__title">
+              Угадай трек, звучащий <em>наоборот</em>
+            </h1>
+            <p class="hero__lead">
+              Двенадцать секретных записей. Восемь секунд реверса. Одна игла. Слушайте, угадывайте,
+              открывайте подсказки — и получайте сертификат звукорежиссёра.
+            </p>
+            <ol class="rules">
+              <li class="rules__item">
+                <span class="rules__num">01</span>
+                <span>Слушайте отрывок в обратную сторону.</span>
+              </li>
+              <li class="rules__item">
+                <span class="rules__num">02</span>
+                <span>Застряли — нажмите «Подсказка», чтобы увидеть варианты.</span>
+              </li>
+              <li class="rules__item">
+                <span class="rules__num">03</span>
+                <span>Ведущий засчитывает ответ: за верный — очко, в финале — сертификат.</span>
+              </li>
+            </ol>
+            <div class="hero__cta-row">
+              <button class="btn btn--primary hero__cta" type="button" data-hero-cta>
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 3v13" />
+                  <path d="M8 12l4 4 4-4" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span>Опустить иглу и начать</span>
+              </button>
+              <p class="hero__hint" data-hero-hint>
+                Звук включится по нажатию — так требует браузер.
+              </p>
+            </div>
+            <p class="hero__meta">12 раундов · 8 секунд · 1 игла</p>
+          </div>
+
+          <div class="hero__stage" data-hero-stage>
+            <span class="hero__serial" aria-hidden="true">RVQ-001</span>
+            <span class="screw screw--tl" aria-hidden="true"></span>
+            <span class="screw screw--br" aria-hidden="true"></span>
+            <div class="hero__visual">
+              <div class="sleeve sleeve--hero" aria-hidden="true">
+                <span class="sleeve__top">СТУДИЯ 33⅓ · СЕАНС 01</span>
+                <span class="sleeve__num">01</span>
+                <span class="sleeve__bottom">СЕКРЕТНАЯ ЗАПИСЬ<br />НЕ ДЛЯ ЭФИРА</span>
+                <span class="sleeve__window"></span>
+              </div>
+              <div class="turntable turntable--hero" data-hero-turntable>
+                <div class="vinyl" data-vinyl>
+                  <div class="vinyl__label" data-label>
+                    <span class="vinyl__label-top">ОБРАТНАЯ СТОРОНА · СЕАНС 01</span>
+                    <span class="vinyl__label-main">СЕКРЕТНАЯ ЗАПИСЬ № 01</span>
+                    <span class="vinyl__label-bottom">33⅓ RPM · MONO</span>
+                  </div>
+                </div>
+                <svg
+                  class="tonearm"
+                  data-tonearm
+                  viewBox="0 0 140 260"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <g class="tonearm__base">
+                    <circle cx="44" cy="44" r="25" />
+                    <circle cx="44" cy="44" r="16" />
+                    <circle cx="44" cy="44" r="3" />
+                  </g>
+                  <g class="tonearm__lift">
+                    <rect x="74" y="30" width="26" height="7" rx="3" />
+                    <rect x="84" y="20" width="6" height="17" rx="2" />
+                  </g>
+                  <g class="tonearm__arm" transform="rotate(-14 44 44)">
+                    <rect class="tonearm__weight" x="27" y="6" width="34" height="22" rx="4" />
+                    <rect class="tonearm__tube" x="41" y="24" width="6" height="184" rx="1" />
+                    <path class="tonearm__shell" d="M33 198h22l4 22h-30z" />
+                    <rect class="tonearm__cartridge" x="36" y="220" width="16" height="10" rx="1" />
+                    <path class="tonearm__needle" d="M44 230v13" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="vu-meter vu-meter--hero" data-hero-vu aria-hidden="true"></div>
+            <div class="hero__stamp" aria-hidden="true">REVERSE</div>
+            <p class="hero__caption" aria-hidden="true">СТУДИЯ · 33⅓ · МОНО</p>
+          </div>
+        </div>
+      </section>
+
+      <div id="rounds" class="rounds"></div>
+
+      <section id="results" class="results" aria-labelledby="results-title">
+        <div class="container results__inner">
+          <p class="kicker results__kicker">СЕРТИФИКАТ СТУДИИ</p>
+          <div class="certificate-slot" data-certificate></div>
+        </div>
+      </section>
+    </main>
+
+    <p class="visually-hidden" id="quiz-live" aria-live="polite" aria-atomic="true"></p>
+
+    <noscript>
+      <div class="noscript">
+        <p>Для викторины нужны JavaScript и звук.</p>
+      </div>
+    </noscript>
+  </body>
+</html>

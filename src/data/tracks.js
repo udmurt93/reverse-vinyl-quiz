@@ -1,0 +1,178 @@
+/**
+ * @typedef {Object} QuizTrack
+ * @property {string} id
+ * @property {string} artist
+ * @property {string} title
+ * @property {number|null} year
+ * @property {string|null} audio        // 'tracks/01.mp3' (относительно страницы) или null
+ * @property {string|null} cover        // 'covers/01.webp' (относительно страницы) или null
+ * @property {number} hookAt            // секунда начала отрывка
+ * @property {number} snippetDuration   // 8
+ * @property {string} fact              // 2–3 предложения
+ * @property {{artist: string, title: string}[]} options  // 4
+ * @property {number} correctIndex      // 0..3
+ */
+
+/** Варианты ответов: переиспользуются как правильные и как дистракторы. */
+const OPT = {
+  carlos: { artist: 'Carlos Esmeralda Jalapeño', title: 'μajesbeedle' },
+  pogo: { artist: 'Pogo', title: 'Forget (Slowed Down)' },
+  banya: { artist: 'BanYa', title: 'Beethoven Virus (Piano Version)' },
+  rukiaOruri: { artist: 'rukiawaa', title: 'ឱロリ— gｕＲ〇ឃ 血腥暴力 アддi ç ț ẽ ð' },
+  rukiaWarehouse: { artist: 'rukiawaa', title: 'キュートｗařęħｏůšｅ4 облачков' },
+  mirage: { artist: 'Мираж', title: 'Музыка нас связала' },
+  ruki18: { artist: 'Руки Вверх!', title: '18 мне уже' },
+  dabro: { artist: 'Dabro', title: 'Юность' },
+  maksim: { artist: 'МакSим', title: 'Знаешь ли ты' },
+  zveri: { artist: 'Звери', title: 'Районы-кварталы' },
+  ivanushki: { artist: 'Иванушки International', title: 'Тополиный пух' },
+  kroshka: { artist: 'Руки Вверх!', title: 'Крошка моя' },
+}
+
+/** @type {QuizTrack[]} */
+export const tracks = [
+  {
+    id: 'carlos-esmeralda-jalapeno-majesbeedle',
+    ...OPT.carlos,
+    year: 2026,
+    audio: 'tracks/01-carlos-esmeralda-jalapeno-majesbeedle.mp3',
+    cover: 'covers/01-carlos-esmeralda-jalapeno.webp',
+    hookAt: 98,
+    snippetDuration: 8,
+    fact: 'Трек μajesbeedle вышел в 2026 году на мини-альбоме Demo - EP. Это электронная композиция, а её название начинается с греческой буквы μ, которую легко принять за латинскую m.',
+    options: [OPT.carlos, OPT.pogo, OPT.rukiaWarehouse, OPT.dabro],
+    correctIndex: 0,
+  },
+  {
+    id: 'pogo-forget-slowed-down',
+    ...OPT.pogo,
+    year: 2015,
+    audio: 'tracks/02-pogo-forget-slowed-down.mp3',
+    cover: 'covers/02-pogo-forget.webp',
+    hookAt: 84,
+    snippetDuration: 8,
+    fact: 'Pogo — псевдоним австралийского электронного музыканта Ника Бертке, известного треками, собранными из сэмплов. Forget вошла в альбом Kindred Shadow (2015), а в этом раунде звучит её замедленная версия.',
+    options: [OPT.maksim, OPT.pogo, OPT.carlos, OPT.banya],
+    correctIndex: 1,
+  },
+  {
+    id: 'banya-beethoven-virus-piano',
+    ...OPT.banya,
+    year: null,
+    audio: 'tracks/03-beethoven-virus-piano.mp3',
+    cover: 'covers/03-beethoven-virus-piano.webp',
+    hookAt: 27,
+    snippetDuration: 8,
+    fact: 'Beethoven Virus — ремикс корейского проекта BanYa на третью часть «Патетической» сонаты Бетховена. Пьеса получила известность в ритм-игре Pump It Up, а в этом раунде звучит её фортепианная версия.',
+    options: [OPT.rukiaOruri, OPT.dabro, OPT.banya, OPT.zveri],
+    correctIndex: 2,
+  },
+  {
+    id: 'rukiawaa-oruri-guro',
+    ...OPT.rukiaOruri,
+    year: 2026,
+    audio: 'tracks/04-orori-guro.mp3',
+    cover: 'covers/04-orori-guro.webp',
+    hookAt: 47,
+    snippetDuration: 8,
+    fact: 'Композиция rukiawaa вышла в 2026 году в жанре хардкор. Название намеренно набрано вперемешку разными письменностями — от кхмерской и японской до китайской и латиницы с диакритикой — и само выглядит как глитч.',
+    options: [OPT.pogo, OPT.mirage, OPT.rukiaWarehouse, OPT.rukiaOruri],
+    correctIndex: 3,
+  },
+  {
+    id: 'rukiawaa-cute-warehouse',
+    ...OPT.rukiaWarehouse,
+    year: 2026,
+    audio: 'tracks/05-cute-warehouse-4-clouds.mp3',
+    cover: 'covers/05-cute-warehouse.webp',
+    hookAt: 64,
+    snippetDuration: 8,
+    fact: 'Трек вышел в 2026 году в жанре хардкор на том же альбоме, что и композиция из предыдущего раунда. Название «cute warehouse 4 облачков» набрано смесью латиницы с диакритикой, японских знаков и полноширинных символов.',
+    options: [OPT.rukiaWarehouse, OPT.pogo, OPT.ivanushki, OPT.dabro],
+    correctIndex: 0,
+  },
+  {
+    id: 'mirage-muzyka-nas-svyazala',
+    ...OPT.mirage,
+    year: 1989,
+    audio: 'tracks/06-mirage-muzyka-nas-svyazala.mp3',
+    cover: 'covers/06-mirage-muzyka-nas-svyazala.webp',
+    hookAt: 50.5,
+    snippetDuration: 8,
+    fact: '«Музыка нас связала» вышла в 1989 году в альбоме «Снова вместе» и стала визитной карточкой советской евродиско-группы. Студийный вокал записала Маргарита Суханкина — её голос звучит и в этой версии.',
+    options: [OPT.kroshka, OPT.mirage, OPT.maksim, OPT.ruki18],
+    correctIndex: 1,
+  },
+  {
+    id: 'ruki-vverkh-18-mne-uzhe',
+    ...OPT.ruki18,
+    year: 2001,
+    audio: 'tracks/07-ruki-vverkh-18-mne-uzhe.mp3',
+    cover: 'covers/07-ruki-vverkh-18-mne-uzhe.webp',
+    hookAt: 28,
+    snippetDuration: 8,
+    fact: '«18 мне уже» вышла в 2001 году в альбоме «Не бойся, я с тобой!» и принесла группе «Золотой граммофон». Автор песни — бессменный лидер «Руки Вверх!» Сергей Жуков.',
+    options: [OPT.mirage, OPT.kroshka, OPT.ruki18, OPT.dabro],
+    correctIndex: 2,
+  },
+  {
+    id: 'dabro-yunost',
+    ...OPT.dabro,
+    year: 2020,
+    audio: 'tracks/08-dabro-yunost.mp3',
+    cover: 'covers/08-dabro-yunost.webp',
+    hookAt: 59.7,
+    snippetDuration: 8,
+    fact: 'Dabro — группа братьев Ивана и Михаила Засидкевичей из Казани, которые сами пишут и продюсируют свои песни. Сингл «Юность» вышел 15 мая 2020 года и принёс группе широкую известность, а в 2021 году песня получила «Золотой граммофон».',
+    options: [OPT.ivanushki, OPT.maksim, OPT.zveri, OPT.dabro],
+    correctIndex: 3,
+  },
+  {
+    id: 'maksim-znaesh-li-ty',
+    ...OPT.maksim,
+    year: 2006,
+    audio: 'tracks/09-maksim-znaesh-li-ty.mp3',
+    cover: 'covers/09-maksim-znaesh-li-ty.webp',
+    hookAt: 51.8,
+    snippetDuration: 8,
+    fact: '«Знаешь ли ты» — один из главных хитов 2006 года, вошедший в дебютный альбом «Трудный возраст». Музыку и слова написала сама МакSим, а песня долго держалась на вершинах радиочартов.',
+    options: [OPT.maksim, OPT.mirage, OPT.zveri, OPT.ivanushki],
+    correctIndex: 0,
+  },
+  {
+    id: 'zveri-rayony-kvartaly',
+    ...OPT.zveri,
+    year: 2004,
+    audio: 'tracks/10-zveri-rayony-kvartaly.mp3',
+    cover: 'covers/10-zveri-rayony-kvartaly.webp',
+    hookAt: 44.3,
+    snippetDuration: 8,
+    fact: '«Районы-кварталы» — заглавная песня второго альбома группы «Звери», вышедшего в 2004 году. Она стала визитной карточкой коллектива и его фронтмена Ромы Зверя. Альбом записали зимой 2003–2004 годов.',
+    options: [OPT.dabro, OPT.zveri, OPT.kroshka, OPT.maksim],
+    correctIndex: 1,
+  },
+  {
+    id: 'ivanushki-international-topoliny-pukh',
+    ...OPT.ivanushki,
+    year: 1998,
+    audio: 'tracks/11-ivanushki-international-topoliny-pukh.mp3',
+    cover: 'covers/11-ivanushki-international-topoliny-pukh.webp',
+    hookAt: 40.6,
+    snippetDuration: 8,
+    fact: 'Песня «Тополиный пух» вышла в 1998 году в альбоме «Об этом я буду кричать всю ночь» и принесла группе «Иванушки International» премию «Золотой граммофон». В ней звучит знаменитая строчка «Тополиный пух, жара, июль».',
+    options: [OPT.mirage, OPT.dabro, OPT.ivanushki, OPT.ruki18],
+    correctIndex: 2,
+  },
+  {
+    id: 'ruki-vverkh-kroshka-moya',
+    ...OPT.kroshka,
+    year: 1998,
+    audio: 'tracks/12-ruki-vverkh-kroshka-moya.mp3',
+    cover: 'covers/12-ruki-vverkh-kroshka-moya.webp',
+    hookAt: 59.5,
+    snippetDuration: 8,
+    fact: '«Крошка моя» вышла в 1998 году и стала одним из главных хитов «Руки Вверх!»: за неё группа получила «Золотой граммофон» и «Российский радиохит». В 2017 году песня была отмечена премией Муз-ТВ как «Лучшая песня пятнадцатилетия».',
+    options: [OPT.ruki18, OPT.dabro, OPT.zveri, OPT.kroshka],
+    correctIndex: 3,
+  },
+]
